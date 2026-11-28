@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #08080a;
+  --color-charcoal: #111115;
+  --color-surface: #17171d;
+  --color-ivory: #f5f1ea;
+  --color-ivory-muted: #b5ada0;
+  --color-ivory-subtle: #787066;
+  --color-champagne: #d4af77;
+  --color-champagne-light: #ebd1a7;
+  --color-champagne-dark: #9c7a48;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #08080a;
+    color: #f5f1ea;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #08080a;
+    color: #f5f1ea;
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  /* Custom luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #08080a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 119, 0.28);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 119, 0.55);
+  }
+}
+
+/* Subtle 35mm cinematic grain texture */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Custom desktop fine-pointer cursor suppression when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Slow ambient shimmer utility */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}
+
+/* Form date icon styling on dark background */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.82) sepia(0.25) saturate(2) hue-rotate(5deg);
+  cursor: pointer;
+}
